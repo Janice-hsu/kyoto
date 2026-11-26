@@ -111,7 +111,7 @@ a{color:inherit}
 .sp-t[aria-expanded=true] svg{transform:rotate(180deg)}
 .about{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px 10px;margin:8px 0 4px;padding:12px;background:light-dark(#f4efe6,#2a2623);border-radius:10px}
 .about .stamp{width:48px;height:48px;color:var(--dc)}
-.about b{font:700 15px/1.3 var(--fh)}.about .jp{font-size:12.5px;color:var(--mute)}.about .abd{grid-column:1/-1;border-top:1px dashed var(--goldl);padding-top:8px}.about .abd p{margin:0 0 .55em;font-size:14.5px;line-height:1.8}.abd p,.fx li{text-align:justify;text-justify:inter-character;text-wrap:pretty;line-break:strict}.nw{white-space:nowrap}.about .abd p:last-child{margin-bottom:0}.ev p.ds+p.ds{margin-top:.35em}.ev p.ds.rec{display:flex;align-items:flex-start;gap:5px}.ev .star{flex:none;width:15px;height:15px;margin-top:.22em;fill:#c9a26a;stroke:#a9824e;stroke-width:1;stroke-linejoin:round;transform:rotate(-8deg)}
+.about b{font:700 15px/1.3 var(--fh)}.about .jp{font-size:12.5px;color:var(--mute)}.about .abd{grid-column:1/-1;border-top:1px dashed var(--goldl);padding-top:8px}.about .abd p{margin:0 0 .55em;font-size:14.5px;line-height:1.8}.abd p,.fx li{text-wrap:pretty;line-break:strict}.nw{white-space:nowrap}.about .abd p:last-child{margin-bottom:0}.ev p.ds+p.ds{margin-top:.35em}.ev p.ds.rec{display:flex;align-items:flex-start;gap:5px}.ev .star{flex:none;width:15px;height:15px;margin-top:.22em;fill:#c9a26a;stroke:#a9824e;stroke-width:1;stroke-linejoin:round;transform:rotate(-8deg)}
 .about .fx{grid-column:1/-1;border-top:1px dashed var(--goldl);padding-top:7px;margin-top:2px}
 .about .fx small{font-size:11.5px;letter-spacing:.2em;color:var(--dc);font-weight:700}
 .about .fx ul{list-style:none;margin:3px 0 0;padding:0;font-size:13.5px;line-height:1.7}
@@ -125,7 +125,7 @@ a{color:inherit}
 .lg .lt{padding:4px 2px 2px 14px;font-size:13.5px;line-height:1.6;color:var(--mute)}
 .lg .lt b{font:600 14px var(--fb);color:var(--ink);margin-right:6px;white-space:nowrap}
 .lg .mn{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-right:6px;white-space:nowrap}
-.lg .lt a{color:var(--dc);font-size:12.5px;white-space:nowrap}
+.lg .lt a{color:var(--dc);font-size:12.5px;white-space:nowrap}.lt a.rl{color:inherit;font-size:inherit;white-space:normal}
 .lg .ln{font-size:12.5px;opacity:.9;margin-top:1px}
 .lg.long .mi{border-color:var(--dc);color:var(--dc)}
 .lg.long .lt b{color:var(--dc)}
@@ -859,7 +859,7 @@ function dayMap(d){
  return `<section class="dmap"><div class="sec-t"><b>今日地圖</b><small>MAP · 周邊散策</small></div>${mapleLine(2)}
  <div class="mlg"><span><i class="lg-a" style="background:${d.c}"></i>行程</span><span><i class="lg-s"></i>選物店</span><span><i class="lg-c"></i>咖啡</span><span><i class="lg-p"></i>周邊景點</span></div>
  ${html}
- <div class="shops"><h4>順路逛逛 · 周邊選物</h4>${shops.map(s=>{return `<a class="shop${(SH[s.n]||[])[1]==='off'?' off':''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}" target="_blank" rel="noopener"><span class="sk sk-${s.k}">${K[s.k]}</span><b>${esc(s.n)}</b><small>${esc(s.d)}</small>${SH[s.n]?`<span class="hrs hrs-${SH[s.n][1]}">${esc(SH[s.n][0])}${SH[s.n][2]?`<em>${esc(SH[s.n][2])}</em>`:''}</span>`:''}</a>`}).join('')}<p class="mnote">營業時間依 Google 地圖（2026/11/26 查詢），當天公休的店已移除；臨時公休請出發前再看一次。</p></div></section>`;
+ <div class="shops"><h4>順路逛逛 · 周邊選物</h4>${shops.map(s=>{return `<a class="shop${(SH[s.n]||[])[1]==='off'?' off':''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}" target="_blank" rel="noopener"><span class="sk sk-${s.k}">${K[s.k]}</span><b>${esc(s.n)}</b><small>${esc(s.d)}</small>${SH[s.n]?`<span class="hrs hrs-${SH[s.n][1]}">${esc(SH[s.n][0])}${SH[s.n][2]?`<em>${esc(SH[s.n][2])}</em>`:''}</span>`:''}</a>`}).join('')}</div></section>`;
 }
 /* overview */
 const OV=[
