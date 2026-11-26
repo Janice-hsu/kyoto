@@ -111,7 +111,7 @@ a{color:inherit}
 .sp-t[aria-expanded=true] svg{transform:rotate(180deg)}
 .about{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px 10px;margin:8px 0 4px;padding:12px;background:light-dark(#f4efe6,#2a2623);border-radius:10px}
 .about .stamp{width:48px;height:48px;color:var(--dc)}
-.about b{font:700 15px/1.3 var(--fh)}.about .jp{font-size:12.5px;color:var(--mute)}.about .abd{grid-column:1/-1;border-top:1px dashed var(--goldl);padding-top:8px}.about .abd p{margin:0 0 .55em;font-size:14.5px;line-height:1.8}.about .abd p:last-child{margin-bottom:0}.ev p.ds+p.ds{margin-top:.35em}.ev p.ds.rec{display:flex;align-items:flex-start;gap:5px}.ev .star{flex:none;width:15px;height:15px;margin-top:.22em;fill:#c9a26a;stroke:#a9824e;stroke-width:1;stroke-linejoin:round;transform:rotate(-8deg)}
+.about b{font:700 15px/1.3 var(--fh)}.about .jp{font-size:12.5px;color:var(--mute)}.about .abd{grid-column:1/-1;border-top:1px dashed var(--goldl);padding-top:8px}.about .abd p{margin:0 0 .55em;font-size:14.5px;line-height:1.8}.abd p,.fx li{text-align:justify;text-justify:inter-character;text-wrap:pretty;line-break:strict}.nw{white-space:nowrap}.about .abd p:last-child{margin-bottom:0}.ev p.ds+p.ds{margin-top:.35em}.ev p.ds.rec{display:flex;align-items:flex-start;gap:5px}.ev .star{flex:none;width:15px;height:15px;margin-top:.22em;fill:#c9a26a;stroke:#a9824e;stroke-width:1;stroke-linejoin:round;transform:rotate(-8deg)}
 .about .fx{grid-column:1/-1;border-top:1px dashed var(--goldl);padding-top:7px;margin-top:2px}
 .about .fx small{font-size:11.5px;letter-spacing:.2em;color:var(--dc);font-weight:700}
 .about .fx ul{list-style:none;margin:3px 0 0;padding:0;font-size:13.5px;line-height:1.7}
@@ -424,6 +424,7 @@ const DAYS=[
  spots:[{s:'karamon',n:'二条城',jp:'Nijo-jo',d:'德川家康建造的將軍居城，二之丸御殿保存完整，為世界遺產。'}],
  memo:{h:'今天提醒',l:['08:00 先退房、交 Airporter 行李','速寫課 08:45–10:45 二条城','CHORD 已預約 12:00，約 2.5 小時','IT213 18:55 起飛，留足時間前往關西機場','Recolte 給皂機的鋰電池主機要拆下放隨身行李']}}
 ];
+const nb=t=>{const a=[...t];if(a.length<14)return esc(t);let k=a.length,w=0;while(k>0&&w<4){k--;w+=/[\x00-\x7f]/.test(a[k])?.5:1}return esc(a.slice(0,k).join(''))+'<span class="nw">'+esc(a.slice(k).join(''))+'</span>'};
 const SPOTS={
  d1:[{s:'pagoda',n:'東寺',jp:'教王護國寺 · Toji',d:'平安京遷都後建立的官寺，後來交給空海，成為真言密宗的根本道場。五重塔約 55 公尺，是日本最高的傳統木造建築，也是京都的地標。',f:['五重塔曾因雷擊等原因燒毀 4 次，現在看到的是 1644 年由德川家光捐建的第 5 代。','怕雷卻不怕地震：各層獨立堆疊、以榫卯接合，加上中央心柱，讓塔身分段晃動吸收震波，千餘年來從未因地震倒塌。','抬頭看塔的四角，有叫「邪鬼」的小惡鬼雕像蹲在樑上，像在用身體扛著屋簷。']}],
  d2:[{s:'phoenix',n:'平等院鳳凰堂',jp:'Byodo-in',d:'原是藤原道長的別墅，兒子藤原賴通在 1052 年把它改成寺院。那一年被認為是佛法衰微的「末法」第一年，他想在人間打造一座西方極樂淨土。鳳凰堂建於隔年，正面看就像展翅的鳥。',f:['鳳凰堂印在 10 日圓硬幣上；屋頂南側那隻鳳凰，則是 2004 年版一萬日圓紙鈔背面的圖案。','屋頂那對鳳凰其實不一樣高，北側那隻比南側高約 4 公分。','初代鳳凰守了約 900 年，1968 年退役，現在收藏在境內的鳳翔館。']},
@@ -948,7 +949,7 @@ function evHTML(it,key,d,k){
  const _n=+k,_pp=it.alt?11:7;return `<div class="ev${it.alt?' alt':''}" data-k="${key}" style="--pap:url(${I('img/p'+_pp+'.jpg')});--rot:${[-.35,.3,-.2,.4,-.3,.25][_n%6]}deg;--clip:${deckle(_n*53+d.id.charCodeAt(1)*7)}">
   <span class="t">${it.t||''}</span><span class="nd" style="background:${PER[it.p]}"></span>
   <div class="bx"><h3><span class="tg">${title}</span>${it.flex?`<span class="flex">${esc(it.flex)}</span>`:''}</h3>
-  ${sp?`<div class="about" id="ab-${key}" hidden><span class="stamp">${ico(sp.s,d.c)}</span><div class="abh"><b>${esc(sp.n)}</b><div class="jp en">${esc(sp.jp)}</div></div><div class="abd">${paras(sp.d).map(x=>`<p>${esc(x)}</p>`).join('')}</div>${sp.f?`<div class="fx"><small>小知識</small><ul>${sp.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div>`:''}
+  ${sp?`<div class="about" id="ab-${key}" hidden><span class="stamp">${ico(sp.s,d.c)}</span><div class="abh"><b>${esc(sp.n)}</b><div class="jp en">${esc(sp.jp)}</div></div><div class="abd">${`<p>${nb(sp.d)}</p>`}</div>${sp.f?`<div class="fx"><small>小知識</small><ul>${sp.f.map(x=>`<li>${nb(x)}</li>`).join('')}</ul></div>`:''}</div>`:''}
   ${it.h?`<div class="hr">${esc(it.h)}</div>`:''}${it.d?paras(it.d).map(x=>{const r=x.startsWith('★');return `<p class="ds${r?' rec':''}">${r?'<svg class="star" viewBox="0 0 24 24" aria-label="推薦"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>':''}<span class="cr" style="--hl:${PER[it.p]}">${esc(r?x.slice(1):x)}</span></p>`}).join(''):''}
   ${notes.length?`<details class="bk" style="--bc:${PER[it.p]}"><summary><small>備註</small><span class="bkn">${notes.length}</span><i class="pm" aria-hidden="true"></i></summary><ul>${notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
   <div class="chips">${it.dur?`<span class="dur">${esc(it.dur)}</span>`:''}</div></div></div>`;
