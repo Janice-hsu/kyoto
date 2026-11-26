@@ -56,7 +56,7 @@ a{color:inherit}
 .flt+.flt{border-top:1px dashed var(--line)}
 .flt .k{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:light-dark(#ece5d3,#3e3a30);color:light-dark(#7d6f4f,#d8ccb0)}
 .flt.ret .k{background:light-dark(#efe0dd,#43332f);color:var(--red)}
-.flt .d{color:var(--mute);white-space:nowrap}.flt b{white-space:nowrap}
+.flt .d{color:var(--mute);white-space:nowrap}.flt b{white-space:nowrap}.flt .tm b{font-size:15px;letter-spacing:.02em}.flt .tm small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
 .flt .no{font-family:var(--fe);font-style:italic;font-size:17px;color:var(--mute)}
 .menu{display:grid;grid-template-columns:64px minmax(0,1fr) 16px;gap:14px;align-items:center;padding:14px 16px;width:calc(100% - 10px);text-align:left;cursor:pointer;border-radius:0}
 .menu .ic{width:64px;height:48px;border:1px solid var(--goldl);background:light-dark(#fff,#211e1b);display:grid;place-items:center}
@@ -534,11 +534,11 @@ d6:[
 for(const d of DAYS) d.items=ITEMS[d.id];
 
 const NOTES=[
- {en:'Documents',zh:'入境 / 票券',c:'#b39a6a',ic:'doc',l:['入境前用 Visit Japan Web 填好入境審查與海關申報','機票、訂房資料準備好','嵐山套票票券（12/2 跟團）']},
- {en:'Weather',zh:'天氣 / 穿著',c:'#b38479',ic:'sun',l:['深秋轉初冬，平均約 7–13°C','日夜溫差大，採洋蔥式穿法','發熱衣褲、圍巾、帽子']},
- {en:'Power',zh:'電源 / 通訊',c:'#7f93a6',ic:'plug',l:['日本使用 A 型雙扁孔插座（與台灣相同）','標準電壓 100V','出發前購買 eSIM']},
- {en:'Etiquette',zh:'參拜禮儀',c:'#7f988a',ic:'torii',l:['走神社參道兩側，進入建築內部時避免踩門檻','手水：洗左手→洗右手→左掌盛水漱口→洗杓柄','神社（有鳥居）：投幣 5 日圓、搖鈴、二拜二拍手一拜','寺院（瓦簷屋頂）：投幣，45 度鞠躬並雙手合十','全程保持安靜，不可講電話']},
- {en:'Autumn Leaves',zh:'賞楓',c:'#9a8ea6',ic:'leaf',l:['永觀堂只在楓葉季開放夜間參拜，無法預約，可任選一晚前往']}
+ {en:'Documents',zh:'入境 / 票券',c:'#b39a6a',ic:'doc',l:['Visit Japan Web 填好入境與海關','機票、訂房資料備妥','嵐山套票（12/2 跟團）']},
+ {en:'Weather',zh:'天氣 / 穿著',c:'#b38479',ic:'sun',l:['深秋初冬，均溫約 7–13°C','日夜溫差大，洋蔥式穿法','發熱衣褲、圍巾、帽子']},
+ {en:'Power',zh:'電源 / 通訊',c:'#7f93a6',ic:'plug',l:['A 型雙扁孔插座，與台灣相同','電壓 100V','出發前購買 eSIM']},
+ {en:'Etiquette',zh:'參拜禮儀',c:'#7f988a',ic:'torii',l:['走參道兩側，進屋不踩門檻','手水：左手→右手→漱口→杓柄','神社：投 5 円、二拜二拍手一拜','寺院：投幣、合十鞠躬 45 度','全程安靜，不講電話']},
+ {en:'Autumn Leaves',zh:'賞楓',c:'#9a8ea6',ic:'leaf',l:['永觀堂夜間參拜免預約，任選一晚']}
 ];
 const CHECK={
  todo:{t:'出發前待辦',en:'To-do',items:[['訂機票／住宿'],['購買 eSIM'],['填 Visit Japan Web'],['嵐山套票票券']]},
@@ -912,8 +912,8 @@ function renderHome(){
  const td=todayId();
  $('#home').innerHTML=`<header class="hero"><h1>2026 KYOTO</h1><div class="city">SKETCH TOUR</div><div class="areas"><span>UJI</span><span>FUSHIMI</span><span>ARASHIYAMA</span><span>HIGASHIYAMA</span></div><p class="dates en">11/29 — 12/04</p>${skyline}</header>
  <div class="frame flights${pap('flights')}">
-  <div class="flt"><span class="k">去程</span><span class="d">11/29 日</span><span><b>07:00</b> 桃園 T1 → <b>10:25</b> 關西</span><span class="no">IT210</span></div>
-  <div class="flt ret"><span class="k">回程</span><span class="d">12/04 五</span><span><b>18:55</b> 關西 T1 → <b>21:20</b> 桃園</span><span class="no">IT213</span></div>
+  <div class="flt"><span class="k">去程</span><span class="d">11/29 日</span><span class="tm"><b>07:00–10:25</b><small>桃園 T1 → 關西</small></span><span class="no">IT210</span></div>
+  <div class="flt ret"><span class="k">回程</span><span class="d">12/04 五</span><span class="tm"><b>18:55–21:20</b><small>關西 T1 → 桃園</small></span><span class="no">IT213</span></div>
  </div>
  ${knot}
  <button class="frame menu${pap('notes')}" data-sheet="notes"><span class="ic"><svg viewBox="0 0 40 34"><rect x="3" y="4" width="16" height="24" rx="2" fill="#8ea08f"/><rect x="21" y="6" width="16" height="22" rx="2" fill="#b38f88"/><circle cx="11" cy="14" r="4" fill="#e6d4ae"/></svg></span><span><h3>Pre-Trip Notes</h3><div class="zh">行 前 須 知</div></span><span class="ar">›</span></button>
@@ -923,7 +923,7 @@ function renderHome(){
  ${DAYS.map((d,i)=>`<button class="frame daycard${d.id===td?' today':''}${pap(d.id).replace('" style="','" style="--dc:'+d.c+';--dcl:light-dark('+d.cl+',#2a2220);')}" data-day="${d.id}"><span class="stamp">${ico(d.sym)}</span><span><span class="tg">${d.tag}</span><h4>${d.title}</h4><p>${d.sub}</p></span><span class="dt"><span class="no" style="font-size:30px;justify-content:flex-end">D${i+1}</span>${d.md}<small>${d.wd}</small></span></button>`).join('')}
  ${ovMap()}
  ${footArt('#a99c90')}
- <p class="hint">行程整理自 Notion「2026-京都」；景點小知識參考日本觀光廳多語解說、各寺社與觀光媒體介紹 · 打勾紀錄只存在這台裝置的瀏覽器</p>`;
+ <p class="hint">打勾紀錄只存在這台裝置的瀏覽器</p>`;
 }
 /* ---------- day ---------- */
 
