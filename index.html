@@ -103,7 +103,7 @@ a{color:inherit}
 .badge{display:inline-block;background:var(--dc);color:#fff;font-size:12.5px;padding:2px 14px;border-radius:999px;letter-spacing:.1em}
 .dhead h2{margin:8px 0 2px;font:900 clamp(24px,7vw,30px)/1.25 var(--fh);text-wrap:balance}
 .dhead h2 .lf{width:.75em;height:.75em;fill:var(--gold);margin:0 .4em;vertical-align:.1em}
-.dhead p{margin:0;color:var(--mute);font-size:14px}
+.dhead p{margin:0;color:var(--mute);font-size:14px}.wx{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:10px auto 0;padding:6px 14px;border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));border:1px dashed var(--goldl);color:var(--ink);font-size:13.5px;line-height:1.4}.wx>svg{width:20px;height:20px;fill:none;stroke:var(--dc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.wx b{font-weight:600}.wx .wt{font-variant-numeric:tabular-nums}.wx .wp{display:inline-flex;align-items:center;gap:2px;color:#6f8aa3}.wx .wp svg{width:13px;height:13px;fill:#9fb3c6}.wx small{flex-basis:100%;text-align:center;font-size:11px;color:var(--mute);margin-top:-2px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:light-dark(#ebe5da,#2b2825);border-radius:999px;padding:4px;margin:16px 6px}
 .seg button{border:0;background:none;border-radius:999px;padding:8px 0;min-height:44px;cursor:pointer;font-weight:500}
 .sp-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:inline-flex;align-items:flex-start;gap:4px;min-height:28px}
@@ -958,6 +958,23 @@ function evHTML(it,key,d,k){
   ${notes.length?`<details class="bk" style="--bc:${PER[it.p]}"><summary><small>備註</small><span class="bkn">${notes.length}</span><i class="pm" aria-hidden="true"></i></summary><ul>${notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
   <div class="chips">${it.dur?`<span class="dur">${esc(it.dur)}</span>`:''}</div></div></div>`;
 }
+
+const WXURL='https://api.open-meteo.com/v1/forecast?latitude=34.98,34.89,34.97,35.01,35.00,35.01&longitude=135.75,135.81,135.77,135.68,135.78,135.75&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=2026-11-29&end_date=2026-12-04';
+let WX={"t":"2026-11-27T20:30","d":[[51,6,10.3,61],[1,3.4,13.6,0],[1,4.6,18,0],[45,6.1,17.7,2],[45,7.6,18.3,25],[45,7.7,19.8,22]]};
+try{const c=JSON.parse(localStorage.getItem('kyoto-wx')||'null');if(c&&c.t>WX.t)WX=c}catch(e){}
+const wxK=c=>c===0?['sun','晴']:c<=1?['sun','晴時多雲']:c<=2?['pc','多雲時晴']:c===3?['cl','陰']:c<=48?['fog','多雲有霧']:c<=57?['rain','毛毛雨']:c<=67?['rain','雨']:c<=77?['snow','雪']:c<=82?['rain','陣雨']:c<=86?['snow','陣雪']:['rain','雷雨'];
+const WXI={sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+pc:'<circle cx="9" cy="9" r="3.4"/><path d="M9 2.6v1.6M2.6 9h1.6M4.5 4.5l1.1 1.1M13.5 4.5l-1.1 1.1"/><path d="M8.5 19.5h9a3.3 3.3 0 0 0 0-6.6 4.6 4.6 0 0 0-8.8 1.2 2.7 2.7 0 0 0-.2 5.4z"/>',
+cl:'<path d="M7 18.5h10.5a3.8 3.8 0 0 0 0-7.6 5.4 5.4 0 0 0-10.3 1.4A3.1 3.1 0 0 0 7 18.5z"/>',
+fog:'<path d="M7 13.5h10.5a3.6 3.6 0 0 0 0-7.2 5.2 5.2 0 0 0-10 1.3A3 3 0 0 0 7 13.5z"/><path d="M4 17h16M6 20.5h12"/>',
+rain:'<path d="M7 14h10.5a3.6 3.6 0 0 0 0-7.2 5.2 5.2 0 0 0-10 1.3A3 3 0 0 0 7 14z"/><path d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/>',
+snow:'<path d="M7 14h10.5a3.6 3.6 0 0 0 0-7.2 5.2 5.2 0 0 0-10 1.3A3 3 0 0 0 7 14z"/><path d="M8 18.5h.01M12 20h.01M16 18.5h.01"/>'};
+const wxHtml=i=>{const w=WX.d[i];if(!w)return'';const[ic,tx]=wxK(w[0]);const u=WX.t.slice(5,10).replace('-','/')+' '+WX.t.slice(11,16);
+return `<div class="wx" data-wx="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${WXI[ic]}</svg><b>${tx}</b><span class="wt">${Math.round(w[1])}–${Math.round(w[2])}°C</span><span class="wp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 4 5.5 7.2 5.5 10a5.5 5.5 0 0 1-11 0c0-2.8 2.5-6 5.5-10z"/></svg>降雨 ${w[3]}%</span><small>天氣預報・日本時間 ${u} 更新</small></div>`};
+function wxRefresh(){fetch(WXURL).then(r=>r.json()).then(j=>{const n=new Date(Date.now()+9*3600e3).toISOString().slice(0,16);
+const d=j.map((x,i)=>{const D=x.daily;return[D.weather_code[i],D.temperature_2m_min[i],D.temperature_2m_max[i],D.precipitation_probability_max[i]]});
+if(d.some(r=>r.some(v=>v==null)))return;WX={t:n,d};try{localStorage.setItem('kyoto-wx',JSON.stringify(WX))}catch(e){}
+document.querySelectorAll('.wx[data-wx]').forEach(el=>{el.outerHTML=wxHtml(+el.dataset.wx)})}).catch(()=>{})}
 function renderDay(id){
  const i=DAYS.findIndex(d=>d.id===id),d=DAYS[i];
  let last='';
@@ -967,7 +984,7 @@ function renderDay(id){
  $('#day').innerHTML=`<div class="top"><div class="topbar"><button class="back" data-go="home">‹ 首頁</button><span class="cnt">Day ${i+1} / ${DAYS.length}</span></div>
  <nav class="ribbon" aria-label="日期">${DAYS.map((x,j)=>`<button class="rb" data-day="${x.id}" style="--rc:${x.c}" aria-current="${x.id===id}"><small>${x.wd} · D${j+1}</small><b>${x.md}</b><i>${x.area}</i></button>`).join('')}</nav></div>
  <div class="wrap" style="--dc:${d.c}">${polaroid(d,i)}
- <div class="dhead"><span class="badge">${d.badge}</span><h2><svg class="lf" viewBox="-12 -12 24 24"><use href="#leaf"/></svg>${d.title}<svg class="lf" viewBox="-12 -12 24 24"><use href="#leaf"/></svg></h2><p>${d.md}（${d.zw}）・${d.sub}</p></div>
+ <div class="dhead"><span class="badge">${d.badge}</span><h2><svg class="lf" viewBox="-12 -12 24 24"><use href="#leaf"/></svg>${d.title}<svg class="lf" viewBox="-12 -12 24 24"><use href="#leaf"/></svg></h2><p>${d.md}（${d.zw}）・${d.sub}</p>${wxHtml(DAYS.indexOf(d))}</div>
  ${plan}${hotel}
  ${dayMap(d)}
  ${footArt(d.c)}</div>`;
@@ -1030,6 +1047,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheetRoot').inn
 window.addEventListener('hashchange',route);
 route();
 }
+
+wxRefresh();
 </script>
 </body>
 </html>
